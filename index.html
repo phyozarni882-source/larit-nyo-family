@@ -63,11 +63,26 @@
         </div>
       </div>
       <div class="actions">
-        <button id="mainButton">🌙 Family မှ ကြိုဆိုပါတယ်</button>
+        <button id="familyButton">🌙 Family ထဲဝင်မယ်</button>
+        <button class="secondary" id="ownerButton">👤 Owner ကို ဆက်သွယ်မယ်</button>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="mainButton">💜 ကြိုဆိုပါတယ်</button>
         <button class="secondary" id="closeButton">ပိတ်မယ်</button>
       </div>
     </section>
 
+    <h3 class="section-title">👑 Family Owner</h3>
+    <section class="card">
+      <div class="profile">
+        <div class="avatar">👑</div>
+        <div style="min-width:0">
+          <div class="name">Nullxecho7</div>
+          <div class="sub">@Nullxecho7</div>
+          <span class="pill">Family Owner</span>
+        </div>
+      </div>
+    </section>
     <h3 class="section-title">💜 Family မှ ကြိုဆိုစာ</h3>
     <section class="card">
       <p>အချင်းချင်း ခင်ခင်မင်မင် ဆက်ဆံကြပါ။ Spam၊ Scam နှင့် မသင့်လျော်သော အကြောင်းအရာများကို ရှောင်ကြဉ်ပြီး လရိပ်ညို Family ကို ပျော်ရွှင်စရာနေရာလေး ဖြစ်အောင် အတူတူဖန်တီးကြမယ်။</p>
@@ -99,6 +114,16 @@
           byId('avatar').textContent = (user.first_name || '🌙').slice(0,1);
         }
       }
+      byId('familyButton').addEventListener('click', () => {
+        const url = 'https://t.me/+1JStZ7t3Crc0NDQ9';
+        if (tg?.openTelegramLink) tg.openTelegramLink(url);
+        else window.open(url, '_blank', 'noopener');
+      });
+      byId('ownerButton').addEventListener('click', () => {
+        const url = 'https://t.me/Nullxecho7';
+        if (tg?.openTelegramLink) tg.openTelegramLink(url);
+        else window.open(url, '_blank', 'noopener');
+      });
       byId('mainButton').addEventListener('click', () => {
         if (tg?.showAlert) tg.showAlert('လရိပ်ညို Family မှ ကြိုဆိုပါတယ်။ 💜');
         else alert('လရိပ်ညို Family မှ ကြိုဆိုပါတယ်။ 💜');
